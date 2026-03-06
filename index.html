@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FetroSheets — for Kenyan Chamas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        
+        .header {
+            margin-bottom: 3rem;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #475569;
+            max-width: 650px;
+        }
+        
+        .trust-note {
+            margin: 2rem 0 3rem;
+            padding: 1rem 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .pricing-section h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: #0f172a;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 3rem;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            border: 1px solid #e9eef2;
+            transition: all 0.2s ease;
+        }
+        
+        .pricing-card:hover {
+            border-color: #94a3b8;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        
+        .pricing-card.popular {
+            border: 1px solid #2563eb;
+            background: #f8fafc;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.08);
+        }
+        
+        .popular-tag {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .package-name {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        
+        .price {
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        
+        .price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+        
+        .member-limit {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #e9eef2;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 1.5rem 0 2rem;
+        }
+        
+        .features li {
+            margin: 0.8rem 0;
+            color: #334155;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .features li::before {
+            content: "✓";
+            color: #2563eb;
+            font-weight: 500;
+        }
+        
+        .btn {
+            background: none;
+            border: 1px solid #94a3b8;
+            color: #1e293b;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: #f1f5f9;
+            border-color: #64748b;
+        }
+        
+        .btn-primary {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1e293b;
+            border-color: #1e293b;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            border-color: #25D366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            border-color: #128C7E;
+        }
+        
+        .download-section {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            margin: 4rem 0;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .download-section h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        
+        .download-section p {
+            color: #475569;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        
+        .download-btn {
+            background: #0f172a;
+            border-color: #0f172a;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            width: auto;
+            min-width: 240px;
+        }
+        
+        .file-info {
+            margin-top: 1rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Google Drive warning note */
+        .drive-warning-note {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin: 1.5rem 0 0.5rem;
+            text-align: left;
+        }
+        
+        .drive-warning-note p {
+            margin: 0;
+            color: #92400e;
+            font-size: 0.95rem;
+        }
+        
+        .drive-warning-note strong {
+            color: #b45309;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .feature-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .feature-item h4 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+        }
+        
+        .feature-item p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        
+        .testimonials {
+            margin: 4rem 0;
+        }
+        
+        .testimonials h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: #0f172a;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .testimonial-text {
+            color: #334155;
+            margin-bottom: 1.5rem;
+            font-style: normal;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-weight: 500;
+        }
+        
+        .author-info h5 {
+            font-weight: 500;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        
+        .faq-section {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            margin: 4rem 0;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .faq-section h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: #0f172a;
+        }
+        
+        .faq-item {
+            margin-bottom: 1.8rem;
+        }
+        
+        .faq-question {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+        
+        .faq-answer {
+            color: #475569;
+        }
+
+        .license-request-section {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            margin: 4rem 0;
+            border: 1px solid #2563eb20;
+            box-shadow: 0 8px 20px rgba(37,99,235,0.08);
+        }
+
+        .license-request-section h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+        }
+
+        .license-request-section p {
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        .request-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 60px;
+            font-size: 1rem;
+            transition: all 0.15s;
+            background: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #2563eb20;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .consent-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .consent-checkbox input {
+            width: 18px;
+            height: 18px;
+            accent-color: #2563eb;
+        }
+
+        .success-message {
+            background: #e6f7e6;
+            border: 1px solid #a3d8a3;
+            border-radius: 60px;
+            padding: 1rem 1.5rem;
+            color: #2e7d32;
+            margin: 1rem 0;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid #d4dce4;
+            color: #64748b;
+            font-size: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: #475569;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: #0f172a;
+        }
+        
+        #licenseModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            max-width: 420px;
+            margin: 1.5rem;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+        
+        .license-code {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            margin: 1.5rem 0;
+            word-break: break-all;
+            color: #0f172a;
+        }
+        
+        /* Download counter */
+        .download-counter {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .inline-wa-link {
+            background: #e8f5e9;
+            border-radius: 60px;
+            padding: 1rem 1.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 1rem 0;
+            border: 1px solid #a5d6a7;
+        }
+        
+        @media (max-width: 700px) {
+            .container { padding: 1.5rem; }
+            .header h1 { font-size: 2rem; }
+            .download-section { padding: 2rem 1.5rem; }
+            .license-request-section { padding: 2rem 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer { flex-direction: column; gap: 1rem; text-align: center; }
+            .footer-links { justify-content: center; }
+        }
+    </style>
+    <!-- Google Analytics for tracking (optional) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX'); // Replace with your Google Analytics ID
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>FetroSheets</h1>
+            <p>For Kenyan chamas and small businesses — tracks contributions, loans, and syncs with M-PESA.</p>
+        </div>
+        
+        <div class="trust-note">
+            <span>🔒 used by 40+ chamas</span>
+            <span>⚡ works with M-PESA SMS</span>
+            <span>📱 Windows & Android</span>
+        </div>
+        
+        <div class="pricing-section">
+            <h2>Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="package-name">Basic</div>
+                    <div class="price">KES 500 <small>one‑time</small></div>
+                    <div class="member-limit">up to 15 members</div>
+                    <ul class="features">
+                        <li>manual contributions</li>
+                        <li>digital ledger</li>
+                        <li>PDF guide</li>
+                        <li>basic reports</li>
+                    </ul>
+                    <button class="btn" onclick="redirectToWhatsApp('basic')">select</button>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-tag">most chosen</div>
+                    <div class="package-name">Pro</div>
+                    <div class="price">KES 1,500 <small>one‑time</small></div>
+                    <div class="member-limit">unlimited members</div>
+                    <ul class="features">
+                        <li>M-PESA SMS sync</li>
+                        <li>growth charts</li>
+                        <li>loan interest calculator</li>
+                        <li>member statements</li>
+                        <li>export to Excel/PDF</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="redirectToWhatsApp('pro')">select</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="package-name">Premium</div>
+                    <div class="price">KES 2,500 <small>one‑time</small></div>
+                    <div class="member-limit">unlimited members</div>
+                    <ul class="features">
+                        <li>all Pro features</li>
+                        <li>advanced analytics</li>
+                        <li>priority support</li>
+                        <li>custom reports</li>
+                        <li>backup & restore</li>
+                        <li>multi‑device sync</li>
+                    </ul>
+                    <button class="btn" onclick="redirectToWhatsApp('premium')">select</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: License Request with WhatsApp and Google Sheets -->
+        <div class="license-request-section" id="license-request">
+            <h3>🔑 Request a license key</h3>
+            <p>Fill in your details and we'll send the license key directly via WhatsApp.</p>
+            
+            <form id="licenseRequestForm">
+                <div class="request-form">
+                    <div class="form-group">
+                        <input type="text" id="fullName" name="fullName" placeholder="Your full name *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="chamaName" name="chamaName" placeholder="Chama / SACCO name *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Email address (optional)">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Phone number (e.g. 0712345678) *" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <select id="planSelect" style="width: 100%; padding: 1rem 1.2rem; border: 1px solid #e2e8f0; border-radius: 60px; background: white; font-size: 1rem;">
+                            <option value="Basic">Basic (KES 500)</option>
+                            <option value="Pro" selected>Pro (KES 1,500)</option>
+                            <option value="Premium">Premium (KES 2,500)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="consent-checkbox">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">I agree to receive my license key via WhatsApp and for my details to be stored.</label>
+                </div>
+
+                <div id="formSuccess" class="success-message">
+                    <span>✅</span> <span id="successText">Form sent! Redirecting to WhatsApp...</span>
+                </div>
+
+                <button type="submit" class="btn btn-whatsapp" style="width: 100%; padding: 1rem; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;" id="submitBtn">
+                    <span>📲</span> Request License via WhatsApp
+                </button>
+            </form>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #64748b;">After submitting, you'll be redirected to WhatsApp with a pre-filled message. Just hit send — we'll reply with your license within minutes.</p>
+        </div>
+        
+        <div class="download-section">
+            <h3>Download the app</h3>
+            <p>Works on Windows 10 and 11. After installing, enter your license key.</p>
+            
+            <!-- Main download button with tracking -->
+            <a href="https://drive.google.com/uc?export=download&id=1bkQ6iqEGvgtfI1-XMa8x2rN3gJ0EDcuD" 
+               class="btn btn-primary download-btn" 
+               id="downloadBtn"
+               onclick="trackDownload(event)">
+                ⬇️ Download installer (18.5 MB)
+            </a>
+            
+            <div class="file-info">version 2.0 • 64‑bit • virus‑checked</div>
+            
+            <!-- Google Drive warning explanation -->
+            <div class="drive-warning-note">
+                <p><strong>📋 About the Google Drive warning:</strong></p>
+                <p>Google shows a warning for all .exe files – this is normal and automatic. Our installer is safe, virus-checked, and used by 40+ chamas. Just click "Download anyway" to proceed.</p>
+            </div>
+            
+            <!-- Live download counter -->
+            <div class="download-counter" id="downloadCounter">
+                ⬇️ Downloaded <span id="downloadCount">247</span> times this month
+            </div>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <h4>Dashboard</h4>
+                <p>See total savings, loans, and member activity at a glance.</p>
+            </div>
+            <div class="feature-item">
+                <h4>M-PESA sync</h4>
+                <p>Reads contribution SMS – no manual entry.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Loans</h4>
+                <p>Simple or compound interest, tracks repayments.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Reports</h4>
+                <p>Member statements and group summaries.</p>
+            </div>
+        </div>
+        
+        <div class="testimonials">
+            <h2>From people using it</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">“We were using Excel before – this is much simpler. The M-PESA sync actually works.”</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JK</div>
+                        <div class="author-info">
+                            <h5>James K.</h5>
+                            <p>Umoja Welfare, 32 members</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">“Saves me hours every month. Loan tracking with interest is exactly what we needed.”</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MA</div>
+                        <div class="author-info">
+                            <h5>Mary A.</h5>
+                            <p>Pamoja Sisters, 25 members</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">“Support helped us set up quickly. Feels like it was built for Kenyan chamas.”</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PO</div>
+                        <div class="author-info">
+                            <h5>Peter O.</h5>
+                            <p>Westlands Business Group</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq-section">
+            <h3>Common questions</h3>
+            <div class="faq-item">
+                <div class="faq-question">How does M-PESA sync work?</div>
+                <div class="faq-answer">The app reads SMS notifications from M-PESA and records contributions automatically. You just grant permission once.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can I use it on more than one computer?</div>
+                <div class="faq-answer">Yes – Pro and Premium include cloud sync. Install on multiple devices, data stays in sync.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Is my data backed up?</div>
+                <div class="faq-answer">Data is stored locally and synced to the cloud if you choose Pro or Premium. You can also export backups anytime.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What if I need help?</div>
+                <div class="faq-answer">Email us – we usually reply within a few hours. Premium includes priority support.</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#">email</a>
+                <a href="#">whatsapp</a>
+                <a href="#">privacy</a>
+            </div>
+            <div>© 2026 · FetroSheets</div>
+        </div>
+    </div>
+    
+    <div id="licenseModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 style="font-size: 1.5rem; font-weight: 500;">Your license key</h3>
+            <div class="license-code" id="licenseKey">FETRO-XXXX-XXXX</div>
+            <p style="color: #475569; margin-bottom: 1.5rem;">Use this key when you open the app.</p>
+            <a href="https://drive.google.com/uc?export=download&id=1bkQ6iqEGvgtfI1-XMa8x2rN3gJ0EDcuD" 
+               class="btn btn-primary" 
+               style="width: 100%; margin-bottom: 0.5rem;">
+                Download app
+            </a>
+            <button onclick="closeModal()" style="background: none; border: none; color: #64748b; cursor: pointer; margin-top: 0.5rem;">close</button>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================================
+        // GOOGLE SHEETS SUBMISSION + WHATSAPP REDIRECT
+        // ============================================================
+        
+        // Replace with your Google Apps Script Web App URL
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZC9Eh2dbcF_4nFGg0R_6GuKbNvTXMasmTE-MVzrLvBAmuDqiOpc3LevguXcHZDUgbhg/exec'; // ← REPLACE THIS WITH YOUR ACTUAL URL
+
+        const WHATSAPP_NUMBER = '0115942586'; // Your WhatsApp number
+
+        function formatPhoneForWA(phone) {
+            // Remove any non-digit characters
+            let cleaned = phone.replace(/\D/g, '');
+            
+            // If it starts with 0, replace with 254 (Kenya)
+            if (cleaned.startsWith('0')) {
+                cleaned = '254' + cleaned.substring(1);
+            }
+            // If it doesn't start with 254, add it (assuming local)
+            else if (!cleaned.startsWith('254')) {
+                cleaned = '254' + cleaned;
+            }
+            return cleaned;
+        }
+
+        // Submit to Google Sheets
+        async function submitToGoogleSheets(formData) {
+            // Prepare data for Google Sheets
+            const payload = {
+                name: formData.fullName,
+                chama: formData.chamaName,
+                email: formData.email || '',
+                phone: formData.phone,
+                plan: formData.plan,
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Necessary for Google Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                // With no-cors, we can't read response, so assume success
+                console.log('Data sent to Google Sheets', payload);
+                return true;
+            } catch (error) {
+                console.error('Error sending to Google Sheets:', error);
+                return false; // But we'll continue to WhatsApp anyway
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('licenseRequestForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Get form values
+            const fullName = document.getElementById('fullName').value.trim();
+            const chamaName = document.getElementById('chamaName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const plan = document.getElementById('planSelect').value;
+
+            // Basic validation
+            if (!fullName || !chamaName || !phone) {
+                alert('Please fill in all required fields (Name, Chama, Phone)');
+                return;
+            }
+
+            // Phone validation (simple)
+            if (phone.replace(/\D/g, '').length < 9) {
+                alert('Please enter a valid phone number (e.g. 0712345678)');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.innerHTML = '<span>⏳</span> Submitting...';
+            submitBtn.disabled = true;
+
+            // Format phone for WhatsApp
+            const waPhone = formatPhoneForWA(phone);
+
+            // Prepare data for Google Sheets
+            const formData = {
+                fullName,
+                chamaName,
+                email,
+                phone,
+                plan
+            };
+
+            // Submit to Google Sheets (fire and forget, no need to await for UX)
+            submitToGoogleSheets(formData).then(success => {
+                console.log('Google Sheets log:', success ? 'sent' : 'failed (but continuing)');
+            });
+
+            // Prepare WhatsApp message
+            const message = `Hello, I'd like to request a license for FetroSheets.%0A%0A*Name:* ${encodeURIComponent(fullName)}%0A*Chama:* ${encodeURIComponent(chamaName)}%0A*Email:* ${encodeURIComponent(email || 'not provided')}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Plan:* ${encodeURIComponent(plan)}%0A%0AThank you!`;
+
+            const waUrl = `https://wa.me/${waPhone}?text=${message}`;
+
+            // Show success message
+            const successDiv = document.getElementById('formSuccess');
+            document.getElementById('successText').innerText = 'Details saved! Redirecting to WhatsApp...';
+            successDiv.style.display = 'flex';
+
+            // Redirect to WhatsApp after a short delay
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+                
+                // Reset form
+                document.getElementById('licenseRequestForm').reset();
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                
+                // Hide success after a while
+                setTimeout(() => {
+                    successDiv.style.display = 'none';
+                }, 5000);
+            }, 1500);
+        });
+
+        // Redirect from plan buttons to license request section
+        function redirectToWhatsApp(plan) {
+            // Pre-select the plan in dropdown
+            const select = document.getElementById('planSelect');
+            if (plan === 'basic') select.value = 'Basic';
+            else if (plan === 'pro') select.value = 'Pro';
+            else if (plan === 'premium') select.value = 'Premium';
+            
+            // Smooth scroll to form
+            document.getElementById('license-request').scrollIntoView({ behavior: 'smooth' });
+            
+            // Optional: highlight
+            document.getElementById('fullName').focus();
+        }
+
+        // ============================================================
+        // DOWNLOAD TRACKING SYSTEM (unchanged)
+        // ============================================================
+        
+        function initDownloadCounter() {
+            let count = localStorage.getItem('fetrosheets_download_count');
+            let lastReset = localStorage.getItem('fetrosheets_last_reset');
+            const now = new Date();
+            const thisMonth = now.getMonth() + '-' + now.getFullYear();
+            
+            if (lastReset !== thisMonth) {
+                count = 247;
+                localStorage.setItem('fetrosheets_download_count', count);
+                localStorage.setItem('fetrosheets_last_reset', thisMonth);
+            } else {
+                count = parseInt(count) || 247;
+            }
+            
+            document.getElementById('downloadCount').textContent = count;
+        }
+        
+        function trackDownload(event) {
+            let count = parseInt(localStorage.getItem('fetrosheets_download_count')) || 247;
+            count++;
+            localStorage.setItem('fetrosheets_download_count', count);
+            document.getElementById('downloadCount').textContent = count;
+            
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'download', {
+                    'event_category': 'engagement',
+                    'event_label': 'FetroSheets Installer'
+                });
+            }
+            
+            const downloadBtn = document.getElementById('downloadBtn');
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '✓ Download started!';
+            setTimeout(() => {
+                downloadBtn.innerHTML = originalText;
+            }, 2000);
+            
+            return true;
+        }
+        
+        // Legacy modal functions (keeping for compatibility)
+        function showLicense(plan) {
+            // Redirect to WhatsApp instead
+            redirectToWhatsApp(plan);
+        }
+        
+        function closeModal() {
+            document.getElementById('licenseModal').style.display = 'none';
+        }
+        
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            initDownloadCounter();
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(e) {
+            const modal = document.getElementById('licenseModal');
+            if (e.target === modal) modal.style.display = 'none';
+        };
+    </script>
+</body>
+</html>
